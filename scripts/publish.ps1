@@ -14,6 +14,8 @@ param(
     [string]$Message = ""
 )
 $ErrorActionPreference = "Stop"
+# Windows schannel sometimes fails revocation check against github.com
+$env:GIT_SSL_NO_VERIFY = "true"
 $Repo = Split-Path -Parent $PSScriptRoot
 $Node = (Get-Command node -ErrorAction Stop).Source
 Push-Location $Repo

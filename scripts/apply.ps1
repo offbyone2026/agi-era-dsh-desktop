@@ -14,6 +14,7 @@
 #>
 param([switch]$Quiet)
 $ErrorActionPreference = "Stop"
+$env:GIT_SSL_NO_VERIFY = "true"
 $Repo = Split-Path -Parent $PSScriptRoot
 $Node = (Get-Command node -ErrorAction Stop).Source
 $log = Join-Path $env:LOCALAPPDATA "agi-era-sync\apply.log"

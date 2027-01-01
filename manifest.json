@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "dshVersion": "0.4.0-rc.2",
+  "license": "AGPL-3.0-only",
+  "updated": "2027-01-01 07:47 UTC",
+  "note": "quota snapshot stripped; each machine refreshes its own via scripts/refresh_quota.py",
+  "files": [
+    {
+      "src": "overlay/cordis.patch.yml.tpl",
+      "dst": "cordis.patch.yml",
+      "template": true,
+      "sha256": "0f97e1cc11b7c05f33387696d2534efb7b09d592097e6df81e7ebe78dd1742b9",
+      "bytes": 8765
+    },
+    {
+      "src": "overlay/package.json",
+      "dst": "package.json",
+      "template": false,
+      "sha256": "7924154bd08897ccfa3d1260c8f66c009e5c342a7039c5c737b3318fe885a3c4",
+      "bytes": 1766
+    },
+    {
+      "src": "overlay/cordis.yml",
+      "dst": "cordis.yml",
+      "template": false,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e",
+      "bytes": 223
+    },
+    {
+      "src": "overlay/compatibility.json",
+      "dst": "compatibility.json",
+      "template": false,
+      "sha256": "59783a27bc02acce9adcac3d0a6e71020b00fbea61ff7605628407262924f93e",
+      "bytes": 245
+    },
+    {
+      "src": "overlay/pnpm-workspace.yaml",
+      "dst": "pnpm-workspace.yaml",
+      "template": false,
+      "sha256": "5be3f57d678f921ed919241947d0175349bfcf5d80e224e77e8eaafa1f5737f9",
+      "bytes": 690
+    },
+    {
+      "src": "overlay/pnpm-lock.yaml",
+      "dst": "pnpm-lock.yaml",
+      "template": false,
+      "sha256": "9f6a30b424a60965c7a96ffe43c43e1b86d04fa824e96382778a3a99a3431ff9",
+      "bytes": 64178
+    },
+    {
+      "src": "overlay/clients/dsh-codex-model-effort-selector.client.js",
+      "dst": "node_modules/dsh-codex-model-effort-selector/client.js",
+      "template": false,
+      "sha256": "a6636ded9ad32e8f8bb4d427b6f1b394d8e317a170846dc3ae9c943f4cb83b81",
+      "bytes": 111846
+    },
+    {
+      "src": "overlay/clients/dsh-device-fleet.client.js",
+      "dst": "node_modules/dsh-device-fleet/client.js",
+      "template": false,
+      "sha256": "b7ea42bdc95ed7a34ae7f8740a5e264bf933e15160316c3bade9c3303c6177ca",
+      "bytes": 166479
+    },
+    {
+      "src": "overlay/clients/dsh-token-bill.client.js",
+      "dst": "node_modules/dsh-token-bill/client.js",
+      "template": false,
+      "sha256": "378fd563aa2c5c9b4ada7a86c3ec48becbb7f88a0c71e03968fcca9944ec62dc",
+      "bytes": 268054
+    }
+  ]
+}

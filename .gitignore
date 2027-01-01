@@ -1,0 +1,25 @@
+# Secrets & personal state — NEVER commit
+.credentials.yaml
+*.key
+*.pem
+.env
+secrets.env
+secrets.*.env
+!secrets.env.example
+.anonymous-user-id
+.dsh-remote-install-id
+*.log
+
+# Local runtime / caches
+node_modules/
+.dsh-mobile-ota/
+.plugin-manager/
+device-fleet/
+stardustlc-plugin-update-cache.json
+# pnpm-lock.yaml is tracked (pins the 17 plugins)
+*.bak
+*-bak/
+bak-*/
+
+# Keep overlay clients (they are source patches, not node_modules)
+!overlay/clients/*.client.js

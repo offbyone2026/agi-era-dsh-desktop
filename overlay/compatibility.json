@@ -1,0 +1,14 @@
+{
+  "dsh-codex-model-effort-selector@1.2.0": [
+    "0.4.0-rc.2"
+  ],
+  "dsh-tool-user-memory@0.4.0": [
+    "0.4.0-rc.2"
+  ],
+  "dsh-artifact-center@0.1.0": [
+    "0.4.0-rc.2"
+  ],
+  "dsh-egress-guard@0.1.0": [
+    "0.4.0-rc.2"
+  ]
+}

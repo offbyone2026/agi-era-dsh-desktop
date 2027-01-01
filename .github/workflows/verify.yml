@@ -1,0 +1,32 @@
+name: Verify overlay
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify manifest sha256
+        run: node scripts/sync-core.mjs check
+      - name: Validate JSON files
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('overlay/package.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('overlay/compatibility.json','utf8'))"
+      - name: Validate JS syntax of patched clients
+        run: |
+          for f in overlay/clients/*.client.js; do node --check "$f"; done
+      - name: Check no secrets leaked
+        run: |
+          if grep -rEi '(ghp_|github_pat_|gho_|sk-[A-Za-z0-9]{20,})' --exclude=LICENSE --exclude='*.client.js' --exclude=verify.yml .; then
+            echo "::error::Possible secret found in repo"; exit 1
+          fi
+          if grep -q 'quota:' overlay/cordis.patch.yml.tpl; then
+            echo "::error::Personal quota snapshot must not be committed"; exit 1
+          fi

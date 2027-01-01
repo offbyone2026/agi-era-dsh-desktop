@@ -1,0 +1,51 @@
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dependencies": {
+    "@aiwayds/dsh-subagent-registry": "0.31.0",
+    "@alm-allen/dsh-multi-provider": "2.14.1",
+    "@dreagonmon/vault-manager": "1.0.0",
+    "@dsh-ray/assistant-policy": "^0.3.23",
+    "@dsh-ray/credentials-keychain": "0.3.23",
+    "@ziyingzhishang/dsh-codex-style": "1.15.12",
+    "dsh-artifact-center": "0.1.0",
+    "dsh-browser-cdp": "1.38.0",
+    "dsh-codex-model-effort-selector": "github:WanX609/dsh-codex-model-effort-selector",
+    "dsh-device-fleet": "1.21.0",
+    "dsh-egress-guard": "0.1.0",
+    "dsh-mobile-plugin": "https://registry.npmjs.org/dsh-mobile-plugin/-/dsh-mobile-plugin-0.5.237.tgz",
+    "dsh-remote": "2.9.1",
+    "dsh-token-bill": "2.1.0",
+    "dsh-tool-user-memory": "0.4.0",
+    "dsh-voice": "0.12.2",
+    "dsh-workbuddy-connect-community": "0.1.37"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "@deepseek-ai/dsh-desktop-host",
+        "@deepseek-ai/dsh-experimental-auto-review",
+        "@deepseek-ai/dsh-experimental-voice-input-bundle",
+        "dsh-token-bill",
+        "@alm-allen/dsh-multi-provider",
+        "@ziyingzhishang/dsh-codex-style",
+        "@dreagonmon/vault-manager",
+        "@dsh-ray/credentials-keychain",
+        "dsh-codex-model-effort-selector",
+        "dsh-tool-user-memory",
+        "dsh-artifact-center",
+        "dsh-egress-guard",
+        "@dsh-ray/assistant-policy",
+        "dsh-voice",
+        "dsh-remote",
+        "dsh-mobile-plugin",
+        "dsh-device-fleet",
+        "@aiwayds/dsh-subagent-registry",
+        "dsh-workbuddy-connect-community",
+        "dsh-browser-cdp"
+      ]
+    }
+  }
+}

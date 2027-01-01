@@ -2,7 +2,7 @@
   "schema": 1,
   "dshVersion": "0.4.0-rc.2",
   "license": "AGPL-3.0-only",
-  "updated": "2027-01-01 07:47 UTC",
+  "updated": "2027-01-01 07:49 UTC",
   "note": "quota snapshot stripped; each machine refreshes its own via scripts/refresh_quota.py",
   "files": [
     {
@@ -16,8 +16,8 @@
       "src": "overlay/package.json",
       "dst": "package.json",
       "template": false,
-      "sha256": "7924154bd08897ccfa3d1260c8f66c009e5c342a7039c5c737b3318fe885a3c4",
-      "bytes": 1766
+      "sha256": "95c22b538238a0b5f4e50aa6f0b88e96b0cc190ca1588538d4a89a7bb97c7f16",
+      "bytes": 1716
     },
     {
       "src": "overlay/cordis.yml",
@@ -30,8 +30,8 @@
       "src": "overlay/compatibility.json",
       "dst": "compatibility.json",
       "template": false,
-      "sha256": "59783a27bc02acce9adcac3d0a6e71020b00fbea61ff7605628407262924f93e",
-      "bytes": 245
+      "sha256": "679e5cf0ff29c8ddd7a707d0961b366b76f4cdaf437d2cc389c9c0dc9c75bdbf",
+      "bytes": 232
     },
     {
       "src": "overlay/pnpm-workspace.yaml",
@@ -58,15 +58,15 @@
       "src": "overlay/clients/dsh-device-fleet.client.js",
       "dst": "node_modules/dsh-device-fleet/client.js",
       "template": false,
-      "sha256": "b7ea42bdc95ed7a34ae7f8740a5e264bf933e15160316c3bade9c3303c6177ca",
-      "bytes": 166479
+      "sha256": "7fb25adabf31ef959d5788cb9996a0ab33c35e30d2fe9137472fa28bd266a8c7",
+      "bytes": 163437
     },
     {
       "src": "overlay/clients/dsh-token-bill.client.js",
       "dst": "node_modules/dsh-token-bill/client.js",
       "template": false,
-      "sha256": "378fd563aa2c5c9b4ada7a86c3ec48becbb7f88a0c71e03968fcca9944ec62dc",
-      "bytes": 268054
+      "sha256": "53141f92b91b8cce181d87a5596ad4fc98ecba4615f826bd78ad44d708671b2d",
+      "bytes": 266724
     }
   ]
 }

@@ -19,7 +19,9 @@ const DEFAULT_PROFILE = process.env.DSH_PROFILE_DIR || path.join(HOME, '.dsh', '
 const fwd = p => p.replace(/\\/g, '/');
 const sha256 = buf => crypto.createHash('sha256').update(buf).digest('hex');
 const read = p => fs.readFileSync(p);
-const write = (p, buf) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, buf); };
+// Normalize CRLF -> LF so files are byte-identical on every checkout (stable sha256)
+const lf = buf => Buffer.from(buf.toString('utf8').replace(/\r\n/g, '\n'), 'utf8');
+const write = (p, buf) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, lf(buf)); };
 
 // Every managed file: src in repo, dst relative to profile dir, template flag
 const FILES = [
@@ -151,7 +153,7 @@ function cmdStatus() {
     if (!fs.existsSync(dest)) { console.log('[status] ABSENT :', f.dst); drift++; continue; }
     let want = read(path.join(REPO, f.src));
     if (f.template) want = Buffer.from(expand(want.toString('utf8')), 'utf8');
-    const same = sha256(want) === sha256(read(dest));
+    const same = sha256(lf(want)) === sha256(lf(read(dest)));
     console.log(`[status] ${same ? 'IN-SYNC' : 'DRIFT  '} ${f.dst}`);
     if (!same) drift++;
   }

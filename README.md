@@ -23,8 +23,9 @@ scripts/
   sync-core.mjs     同步核心（export / apply / check / status，Node 零依赖）
   publish.ps1       主控机：导出运行态 + git commit + push
   apply.ps1         任意机：git pull + 校验哈希 + 应用变更
-  bootstrap.ps1     新机首次部署：应用配置 + pnpm 还原 17 插件 + 重放补丁
+  bootstrap.ps1     新机首次部署：应用配置 + pnpm 还原 18 插件 + 重放补丁
   install-task.ps1  新机：注册 Windows 定时自动更新任务
+overlay/seed/       MCP 服务器种子（首次 apply 写入，绝不覆盖本机改动）
 manifest.json       受管文件清单与 SHA256（单一事实源）
 .github/workflows/  push 时自动校验哈希 / 语法 / 密钥泄漏
 ```
@@ -42,6 +43,14 @@ manifest.json       受管文件清单与 SHA256（单一事实源）
 ## 另一台电脑
 
 首次部署与自动更新见 **[DEPLOY-SECOND-PC.md](DEPLOY-SECOND-PC.md)**。一句话：装好官方 DSH 桌面端 → `git clone` → `bootstrap.ps1` → `install-task.ps1`，之后主控机 push，另一台定时自动 pull + apply。
+
+## MCP 便携授权（对话栏随时启停）
+
+集成社区插件 `dsh-mcp@1.19.0`（MIT，明确支持 `0.4.0-rc.2`）：
+- **对话栏输入框左侧 `MCP 10/10` 控件**：点开即为本会话可用服务器标签，点标签即增删授权、随时启停，一键「全部关闭」。
+- **左侧栏 MCP 入口**：可视化配置/启停/刷新服务器、工具级开关、OAuth 便携授权、令牌到期倒计时、健康巡检角标。
+- **`/mcp` 命令**：`on|off <server>`、`mode search|full`、`only <server…>`、`pin`。
+- `overlay/seed/mcp_servers.json` 预置 10 台常用 MCP server（godot / blender / gopeak / playwright / steam / unreal / sora / ludo / ffmpeg / rea），仅在本机尚无配置时植入，之后绝不覆盖本地授权与增删。
 
 ## 许可
 

@@ -104,6 +104,34 @@ function cmdExport() {
   for (const f of m.files) console.log('  ', f.dst, f.sha256.slice(0, 12), f.bytes + 'B');
 }
 
+// Extract the personal quota block (8-space "quota:" + its 10-space children)
+// from a live cordis.patch.yml so auto-updates never erase the local balance badge.
+function extractQuota(text) {
+  const lines = text.split('\n');
+  const start = lines.findIndex(l => l.trimEnd() === '        quota:');
+  if (start < 0) return null;
+  const block = [lines[start]];
+  for (let i = start + 1; i < lines.length; i++) {
+    const ln = lines[i];
+    if (ln.trim() === '') continue;
+    const indent = ln.length - ln.trimStart().length;
+    if (indent >= 10) block.push(ln);
+    else break;
+  }
+  return block.join('\n');
+}
+// Insert quota block right after the llm-token provider's models list (before the next top-level entry)
+function mergeQuota(text, quotaBlock) {
+  if (!quotaBlock) return text;
+  if (text.includes('        quota:')) return text;
+  const lines = text.split('\n');
+  // find the last "- id: ..." line inside llm-token models, i.e. the blank line before "- id: ui-settings-general"
+  const idx = lines.findIndex(l => l.startsWith('- id: ui-settings-general'));
+  const insertAt = idx > 0 ? idx : lines.length;
+  lines.splice(insertAt, 0, quotaBlock, '');
+  return lines.join('\n');
+}
+
 function cmdApply() {
   const prof = process.argv[3] || DEFAULT_PROFILE;
   const m = JSON.parse(read(path.join(REPO, 'manifest.json')).toString('utf8'));
@@ -115,8 +143,13 @@ function cmdApply() {
     let out = buf;
     if (f.template) out = Buffer.from(expand(buf.toString('utf8')), 'utf8');
     const dest = path.join(prof, ...f.dst.split('/'));
-    const before = fs.existsSync(dest) ? sha256(read(dest)) : null;
-    const after = sha256(out);
+    // Preserve personal quota snapshot on cordis.patch.yml
+    if (f.dst === 'cordis.patch.yml' && fs.existsSync(dest)) {
+      const quota = extractQuota(read(dest).toString('utf8').replace(/\r\n/g, '\n'));
+      out = Buffer.from(mergeQuota(out.toString('utf8'), quota), 'utf8');
+    }
+    const before = fs.existsSync(dest) ? sha256(lf(read(dest))) : null;
+    const after = sha256(lf(out));
     if (before !== after) {
       write(dest, out);
       changed++;
@@ -153,7 +186,12 @@ function cmdStatus() {
     if (!fs.existsSync(dest)) { console.log('[status] ABSENT :', f.dst); drift++; continue; }
     let want = read(path.join(REPO, f.src));
     if (f.template) want = Buffer.from(expand(want.toString('utf8')), 'utf8');
-    const same = sha256(lf(want)) === sha256(lf(read(dest)));
+    let live = read(dest);
+    if (f.dst === 'cordis.patch.yml') {
+      const quota = extractQuota(live.toString('utf8').replace(/\r\n/g, '\n'));
+      want = Buffer.from(mergeQuota(want.toString('utf8'), quota), 'utf8');
+    }
+    const same = sha256(lf(want)) === sha256(lf(live));
     console.log(`[status] ${same ? 'IN-SYNC' : 'DRIFT  '} ${f.dst}`);
     if (!same) drift++;
   }

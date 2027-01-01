@@ -2,7 +2,7 @@
   "schema": 1,
   "dshVersion": "0.4.0-rc.2",
   "license": "AGPL-3.0-only",
-  "updated": "2027-01-01 08:22 UTC",
+  "updated": "2027-01-01 09:46 UTC",
   "note": "quota snapshot stripped; each machine refreshes its own via scripts/refresh_quota.py",
   "files": [
     {
@@ -67,6 +67,13 @@
       "template": false,
       "sha256": "53141f92b91b8cce181d87a5596ad4fc98ecba4615f826bd78ad44d708671b2d",
       "bytes": 266724
+    },
+    {
+      "src": "overlay/clients/dsh-mcp.client.js",
+      "dst": "node_modules/dsh-mcp/lib/client.js",
+      "template": false,
+      "sha256": "176f0dc84c32a02145cd81f0ec63af7eef4ce39326a516b6448d041d8c14ecec",
+      "bytes": 808903
     }
   ]
 }

@@ -9,7 +9,7 @@
     Steps:
       1) Apply overlay config files (package.json, pnpm-lock.yaml, cordis.*, etc.)
       2) corepack pnpm install --frozen-lockfile -> restores all 18 plugins
-      3) Re-apply overlay (pnpm install overwrites the 3 patched client.js)
+      3) Re-apply overlay (pnpm install overwrites the 4 patched client.js, incl. dsh-mcp WorkBuddy UI)
       4) Print remaining manual steps (API keys, SenseVoice model, auto-sync task)
 .EXAMPLE
     .\scripts\bootstrap.ps1

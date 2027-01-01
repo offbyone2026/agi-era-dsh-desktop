@@ -37,6 +37,8 @@ const FILES = [
     dst: 'node_modules/dsh-device-fleet/client.js', template: false },
   { src: 'overlay/clients/dsh-token-bill.client.js',
     dst: 'node_modules/dsh-token-bill/client.js', template: false },
+  { src: 'overlay/clients/dsh-mcp.client.js',
+    dst: 'node_modules/dsh-mcp/lib/client.js', template: false },
 ];
 
 // Remove personal quota snapshot from live cordis.patch.yml before templating
@@ -128,7 +130,7 @@ function mergeQuota(text, quotaBlock) {
   // find the last "- id: ..." line inside llm-token models, i.e. the blank line before "- id: ui-settings-general"
   const idx = lines.findIndex(l => l.startsWith('- id: ui-settings-general'));
   const insertAt = idx > 0 ? idx : lines.length;
-  lines.splice(insertAt, 0, quotaBlock, '');
+  lines.splice(insertAt, 0, quotaBlock);
   return lines.join('\n');
 }
 

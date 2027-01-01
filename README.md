@@ -11,7 +11,7 @@
 | 补丁总配置 | `overlay/cordis.patch.yml.tpl` | 99 个 llm-token 模型映射、SCNet、本地 SenseVoice 语音覆盖；绝对路径已模板化 |
 | 插件清单与锁文件 | `overlay/package.json` + `pnpm-lock.yaml` | 17 个插件及精确版本 |
 | 兼容豁免 / 工作区 | `overlay/compatibility.json`、`pnpm-workspace.yaml` | `allow-version`、`allowBuilds: protobufjs` |
-| 三个本地补丁 | `overlay/clients/*.client.js` | 模型选择器（1:1 effort / 出处 / 已配置 API 过滤 / 额度标签）、多设备人话化、用量视图 + 过程中文化 + Codex 忠实主页 |
+| 三个本地补丁 | `overlay/clients/*.client.js（含 `dsh-mcp.client.js` 的 WorkBuddy 风格弹窗补丁，可用 `scripts/patch_mcp_composer_ui.py` 复现）` | 模型选择器（1:1 effort / 出处 / 已配置 API 过滤 / 额度标签）、多设备人话化、用量视图 + 过程中文化 + Codex 忠实主页 |
 
 **不进仓库（每台机本地持有）**：`.credentials.yaml`、全部 API Key、登录态、会话历史、SenseVoice 本地模型、个人额度快照、默认工作区路径、设备配对。公开仓库不含任何密钥或余额信息。
 
@@ -47,7 +47,7 @@ manifest.json       受管文件清单与 SHA256（单一事实源）
 ## MCP 便携授权（对话栏随时启停）
 
 集成社区插件 `dsh-mcp@1.19.0`（MIT，明确支持 `0.4.0-rc.2`）：
-- **对话栏输入框左侧 `MCP 10/10` 控件**：点开即为本会话可用服务器标签，点标签即增删授权、随时启停，一键「全部关闭」。
+- **对话栏输入框左侧圆形图标按钮（带 `10/10` 角标）**：点开即 WorkBuddy 风格连接器弹窗——每行圆形彩色缩略图 + 名称 + 状态（工具数 / 授权已过期 / 连接）+ 绿色滑块开关，底部「↗ 管理连接器」打开完整管理面板。点滑块即增删本会话授权、随时启停。
 - **左侧栏 MCP 入口**：可视化配置/启停/刷新服务器、工具级开关、OAuth 便携授权、令牌到期倒计时、健康巡检角标。
 - **`/mcp` 命令**：`on|off <server>`、`mode search|full`、`only <server…>`、`pin`。
 - `overlay/seed/mcp_servers.json` 预置 10 台常用 MCP server（godot / blender / gopeak / playwright / steam / unreal / sora / ludo / ffmpeg / rea），仅在本机尚无配置时植入，之后绝不覆盖本地授权与增删。

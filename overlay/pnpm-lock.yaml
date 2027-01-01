@@ -41,6 +41,9 @@ importers:
       dsh-egress-guard:
         specifier: 0.1.0
         version: 0.1.0
+      dsh-mcp:
+        specifier: 1.19.0
+        version: 1.19.0
       dsh-mobile-plugin:
         specifier: https://registry.npmjs.org/dsh-mobile-plugin/-/dsh-mobile-plugin-0.5.237.tgz
         version: 0.5.237
@@ -53,9 +56,9 @@ importers:
       dsh-tool-user-memory:
         specifier: 0.4.0
         version: 0.4.0
-      dsh-voice-mode:
-        specifier: 0.7.69
-        version: 0.7.69
+      dsh-voice:
+        specifier: 0.12.2
+        version: 0.12.2
       dsh-workbuddy-connect-community:
         specifier: 0.1.37
         version: 0.1.37(@smithy/signature-v4@5.8.0)(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4)
@@ -331,6 +334,14 @@ packages:
   '@leichtgewicht/ip-codec@2.0.5':
     resolution: {integrity: sha512-Vo+PSpZG2/fmgmiNzYK9qWRh8h/CHrwD0mo1h1DzL4yzHNSfWYujGTYsWGreD000gcgmZ7K4Ys6Tx9TxtsKdDw==}
 
+  '@modelcontextprotocol/client@2.0.0':
+    resolution: {integrity: sha512-8f1OghQ2rjzIOfqgUCP+8GiUWqRs89njoWLNqAe8kWmDePv3s1fZXseej+QXemssEuuOvLLmLO/kqM3IQHtISw==}
+    engines: {node: '>=20'}
+
+  '@modelcontextprotocol/core@2.0.0':
+    resolution: {integrity: sha512-pJCEwGG7Lfr/+PQp9ZTwKXNeO5wzbfKL7H3MYpCorM4oFBoQrdjnBgEoqG+RjhsvS1FKrDbKux+M1HhlnGWqcA==}
+    engines: {node: '>=20'}
+
   '@protobufjs/aspromise@1.1.2':
     resolution: {integrity: sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==}
 
@@ -389,6 +400,10 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
+  '@stardustlc/dsh-updates@0.2.14':
+    resolution: {integrity: sha512-t89EGir1EliP3LbILxq4usTBrJrgPn8XyDxIfaYA5MZpTrji+lt9OcphJxonbDT/gpxhScpGBuNvwZE1w04Qwg==}
+    engines: {node: ^22.19.0 || >=24.0.0}
+
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
@@ -398,6 +413,11 @@ packages:
   '@ziyingzhishang/dsh-codex-style@1.15.12':
     resolution: {integrity: sha512-6nCLCA66T31D8yjIzLiIe4x3nyuH02PI1dgyMNnGPE5ZXvccsKRFU/Q3FEZi9saCXpcP1hsLcflQC+GdDA9qgw==}
     engines: {dsh: '>=0.3.0-rc.3'}
+
+  acorn@8.15.0:
+    resolution: {integrity: sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg==}
+    engines: {node: '>=0.4.0'}
+    hasBin: true
 
   agent-base@7.1.4:
     resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
@@ -443,6 +463,10 @@ packages:
 
   color-name@1.1.4:
     resolution: {integrity: sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==}
+
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
+    engines: {node: '>= 8'}
 
   data-uri-to-buffer@4.0.1:
     resolution: {integrity: sha512-0R9ikRb668HB7QDxT1vkpuUBtqc53YyAwMwGeUFKRojY/NWKvdZ+9UYtRfGmhqNbRkTSVpMbmyhXipFFv2cb/A==}
@@ -531,6 +555,10 @@ packages:
       '@deepseek-ai/dsh-llm': '>=0.1.0-rc.5 <0.2.0'
       '@deepseek-ai/dsh-tools': '>=0.1.0-rc.5 <0.2.0'
       '@deepseek-ai/schemastery': '>=3.18.0 <4'
+
+  dsh-mcp@1.19.0:
+    resolution: {integrity: sha512-YsMEk4YMwm8b/3bizCQfRUqJIjYGTSLM+soiqdmkBfR3v2kYw7bF1ZHojoq1so4b6uwwYAzU89eAwSji9TT+mQ==}
+    engines: {dsh: ^0.2.2-rc.3 || ^0.3.0-rc.1 || ^0.4.0-rc.1}
 
   dsh-mobile-plugin@0.5.237:
     resolution: {integrity: sha512-r05Jw5f0K+KZ/kq0g7JjTtUBAxFze7et7DNXYjT73ou5GpIAO1j45FbzmIXIuOEe7QoonyzLlNDJWEdIbTVvxQ==}
@@ -634,12 +662,9 @@ packages:
       '@deepseek-ai/dsh-tools': '>=0.1.7-alpha.1 <0.2.0 || >=0.2.0-rc.2 <0.3.0'
       '@deepseek-ai/schemastery': '>=3.18.3 <4.0.0'
 
-  dsh-voice-mode@0.7.69:
-    resolution: {integrity: sha512-dP97MevpivAC5bCofC9a836qHMnQaeSPxTBx8kMbNZKdXyE+Dy9g4NsBPRhKAfk7t7mm1nNaZ1V2c1Wnye1c/Q==}
-    engines: {dsh: '>=0.1.1-rc.2 <0.5.0-0', node: '>=18.0.0'}
-    peerDependencies:
-      '@deepseek-ai/cordis': ^4.0.1 || ^4.2.0-alpha.1
-      react: ^18.2.0 || ^19.0.0
+  dsh-voice@0.12.2:
+    resolution: {integrity: sha512-5/ewtmv9q0TuV9jOiX9bO9u3GwXDioMs2ZdtGfW/dOcSUehgzgrLY8glLtE7nOlL/YPynHSeHPcGilfoB2fivw==}
+    engines: {dsh: '>=0.2.2-rc.3', node: ^22.19.0 || >=24.0.0}
 
   dsh-workbuddy-connect-community@0.1.37:
     resolution: {integrity: sha512-XZS27UjWQp0rgG/6LJ3VB52xtNKPOTvr9n1QHVVvHPbc2DHZgsZjB2Db0L1xLlP1fLd45lYREucHj4VaeGtrYA==}
@@ -666,6 +691,14 @@ packages:
 
   emoji-regex@8.0.0:
     resolution: {integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==}
+
+  eventsource-parser@3.1.2:
+    resolution: {integrity: sha512-/5t4SYyW9BKNYLq0xUpyZlEILwcKHo60oz4fQWIUuLiWuP1rCOfEj+yKX2Yby2dgwFW+Uz3mGPN+VUKIXq+FYA==}
+    engines: {node: '>=18.0.0'}
+
+  eventsource@3.0.7:
+    resolution: {integrity: sha512-CRT1WTyuQoD771GW56XEZFQ/ZoSfWid1alKGDYMmkt2yl8UXrVR4pspqWNEcqKvVIzg6PAltWjxcSSPrboA4iA==}
+    engines: {node: '>=18.0.0'}
 
   extend@3.0.2:
     resolution: {integrity: sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==}
@@ -705,6 +738,9 @@ packages:
     resolution: {integrity: sha512-eAmLkjDjAFCVXg7A1unxHsLf961m6y17QFqXqAXGj/gVkKFrEICfStRfwUlGNfeCEjNRa32JEWOUTlYXPyyKvA==}
     engines: {node: '>=14'}
 
+  graceful-fs@4.2.12:
+    resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
+
   http-proxy-agent@9.1.0:
     resolution: {integrity: sha512-2NxoveTT58mjYT4n3RPTEfCZGLMbidoO8XEieXfpSYxu+PQJ1qpx4ypwH6N+uF9twBPIvRRgvkvW5HUTYWENig==}
     engines: {node: '>= 20'}
@@ -724,6 +760,12 @@ packages:
   is-fullwidth-code-point@3.0.0:
     resolution: {integrity: sha512-zymm5+u+sCsSWyD9qNaejV3DFvhCKclKdizYaJUuHA83RLjb7nSuGnddCHGv0hk+KY7BMAlsWeK4Ueg6EV6XQg==}
     engines: {node: '>=8'}
+
+  isexe@2.0.0:
+    resolution: {integrity: sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==}
+
+  jose@6.3.1:
+    resolution: {integrity: sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg==}
 
   json-bigint@1.0.0:
     resolution: {integrity: sha512-SiPv/8VpZuWbvLSMtTDU8hEfrZWg/mH/nV/b4o0CYbSxu1UIQPLdwKOCIyLQX+VIPO5vrLX3i8qtqFyhdPSUSQ==}
@@ -811,9 +853,20 @@ packages:
     resolution: {integrity: sha512-ak9Qy5Q7jYb2Wwcey5Fpvg2KoAc/ZIhLSLOSBmRmygPsGwkVVt0fZa0qrtMz+m6tJTAHfZQ8FnmB4MG4LWy7/w==}
     engines: {node: '>=8'}
 
+  path-key@3.1.1:
+    resolution: {integrity: sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==}
+    engines: {node: '>=8'}
+
+  pkce-challenge@5.0.2:
+    resolution: {integrity: sha512-vCc54+qyIfKC5e2UN28AZKElwqjLINgiIV3RKI8pDu93TjaAJoB3QrgMzEBouy8yOKsXVXdAinO1QArJf9x5WA==}
+    engines: {node: '>=16.20.0'}
+
   pngjs@5.0.0:
     resolution: {integrity: sha512-40QW5YalBNfQo5yRYmiw7Yz6TKKVr3h6970B2YE+3fQpsWcrbj1PzJgxeJ19DRQjhMbKPIuMY8rFaXc8moolVw==}
     engines: {node: '>=10.13.0'}
+
+  proper-lockfile@4.1.2:
+    resolution: {integrity: sha512-TjNPblN4BwAWMXU8s9AEz4JmQxnD1NNL7bNOY/AKUzyamc379FWASUhc/K1pL2noVb+XmZKLL68cjzLsiOAMaA==}
 
   protobufjs@7.6.6:
     resolution: {integrity: sha512-dYDWdjSl5RNb7SgPxGQcRU+GtvP7s2fpkrY0r432PcOIaZ0/rBcxEZnQN67iJhFuQiVw754JDoPruPCNdGsbjg==}
@@ -840,6 +893,10 @@ packages:
   require-main-filename@2.0.0:
     resolution: {integrity: sha512-NKN5kMDylKuldxYLSUfrbo5Tuzh4hd+2E8NPPX02mZtn1VuREQToYe/ZdlJy+J3uCpfaiGF05e7B8W0iXbQHmg==}
 
+  retry@0.12.0:
+    resolution: {integrity: sha512-9LkiTwjUh6rT555DtE9rTX+BKByPfrMzEAtnlEtdEwr3Nkffwiihqe2bWADg+OQRjt9gl6ICdmB/ZFDCGAtSow==}
+    engines: {node: '>= 4'}
+
   retry@0.13.1:
     resolution: {integrity: sha512-XQBQ3I8W1Cge0Seh+6gjj03LbmRFWuoszgK9ooCpwYIrhhoO80pfq4cUkU5DkknwfOfFteRwlZ56PYOGYyFWdg==}
     engines: {node: '>= 4'}
@@ -850,49 +907,24 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
+  semver@7.8.5:
+    resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
+    engines: {node: '>=10'}
+    hasBin: true
+
   set-blocking@2.0.0:
     resolution: {integrity: sha512-KiKBS8AnWGEyLzofFfmvKwpdPzqiy16LvQfK3yv/fVH7Bj13/wl3JSR1J+rfgRE9q7xUJK4qvgS8raSOeLUehw==}
 
-  sherpa-onnx-darwin-arm64@2.0.4:
-    resolution: {integrity: sha512-s4NckU2HXB+cdWVELMnSGcTEzPUXB4lHGipESIuCWnUdsLWE68YmGuxczykgaWqci5uHFp2Szd19YRcjsSAv4Q==}
-    cpu: [arm64]
-    os: [darwin]
+  shebang-command@2.0.0:
+    resolution: {integrity: sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA==}
+    engines: {node: '>=8'}
 
-  sherpa-onnx-darwin-x64@2.0.4:
-    resolution: {integrity: sha512-5xy7EAeHETMxumpvH9XVNCu6ObK9SuSdqgYUoU73Ov3POAh7VM0axUGjPrfenRrdfkoomcs2jaTg48NvHama1Q==}
-    cpu: [x64]
-    os: [darwin]
+  shebang-regex@3.0.0:
+    resolution: {integrity: sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==}
+    engines: {node: '>=8'}
 
-  sherpa-onnx-linux-arm64@2.0.4:
-    resolution: {integrity: sha512-iou2bxfwlEhQ+mx5D44dBL3RtpkZGdPmpFUrNEy2wORZRVJHZKSI4o+GyafWw/IkCpRF9eCGGZtFM0K1Nx6eMA==}
-    cpu: [arm64]
-    os: [linux]
-
-  sherpa-onnx-linux-x64@2.0.4:
-    resolution: {integrity: sha512-jN2ZD8zg7WNLJtE9+qBytyQ6okyppEEfnjOZYE2dRQL1fLlfCwpA94y2W1RoF99dI6KxYHanvWILIqs0jsRSBQ==}
-    cpu: [x64]
-    os: [linux]
-
-  sherpa-onnx-node@2.0.4:
-    resolution: {integrity: sha512-VAwp1vsgjFH7k9OyLiAldKujzEGW7fUqXxBLgYfxIA4nQoJL5sHbpuMA+xfT0bo6XIIlOMPQUMTHaVR96++BhA==}
-
-  sherpa-onnx-win-arm64@2.0.4:
-    resolution: {integrity: sha512-kYLuNMj2Gl+smZhqwrxeVa1t+TyM4Q/flcQ05aAWgt9xZp82augzRZCOozrROZ+Ez/z4teI1d92KmNp5tB/lww==}
-    cpu: [arm64]
-    os: [win32]
-
-  sherpa-onnx-win-ia32@2.0.4:
-    resolution: {integrity: sha512-Iv1TkWJw1VAtI8+9mPHvzRFLJiwOnhL+qXlTfvyf/vcbx96saGWGoWD4yiQF/q4OZMg10JZXAtgZsKGFib8Wig==}
-    cpu: [ia32]
-    os: [win32]
-
-  sherpa-onnx-win-x64@2.0.4:
-    resolution: {integrity: sha512-Lf1A2KpglbuiGpGDZYmZmsCmo52VzpKJD/3UU2ZGbva1vx2SdrOy6regSTJEJ5+qLS+eyJTYZ6O78gwWNFPR3g==}
-    cpu: [x64]
-    os: [win32]
-
-  sherpa-onnx@2.0.4:
-    resolution: {integrity: sha512-BapG+dmsmJRL8x6xVCneXZa1IL70GaYTNOZApSdrqnubA35y2ysb92vzcvxbKqtHfaoVKq5WgBr+EEBWqSNakQ==}
+  signal-exit@3.0.7:
+    resolution: {integrity: sha512-wnD2ZE+l+SPC/uoS0vXeE9L1+0wuaMqKlfz9AMUo38JsyLSBWSFcHR1Rri62LZc12vLr1gb3jl7iwQhgwpAbGQ==}
 
   standardwebhooks@1.4.2:
     resolution: {integrity: sha512-o+vfJtMhDfyEYh9d8qdPcr4OWN7uhru7CARM+sGaGtvc4c8+Sc/tCCFIsixuZK+lGFexM1TRXY4rAKUe7QUHbA==}
@@ -927,6 +959,11 @@ packages:
 
   which-module@2.0.1:
     resolution: {integrity: sha512-iBdZ57RDvnOR9AGBhML2vFZf7h8vmBjhoaZqODJBFWHVtKkDmKuHai3cx5PgVMrX5YDNp27AofYbAwctSS+vhQ==}
+
+  which@2.0.2:
+    resolution: {integrity: sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA==}
+    engines: {node: '>= 8'}
+    hasBin: true
 
   wrap-ansi@6.2.0:
     resolution: {integrity: sha512-r6lPcBGxZXlIcymEu7InxDMhdW0KDxpLgoFLcguasxCaJ/SOIZwINatK9KY/tf+ZrlywOKU0UDj3ATXUBfxJXA==}
@@ -1242,6 +1279,20 @@ snapshots:
 
   '@leichtgewicht/ip-codec@2.0.5': {}
 
+  '@modelcontextprotocol/client@2.0.0':
+    dependencies:
+      '@modelcontextprotocol/core': 2.0.0
+      cross-spawn: 7.1.2
+      eventsource: 3.0.7
+      eventsource-parser: 3.1.2
+      jose: 6.3.1
+      pkce-challenge: 5.0.2
+      zod: 4.6.7
+
+  '@modelcontextprotocol/core@2.0.0':
+    dependencies:
+      zod: 4.6.7
+
   '@protobufjs/aspromise@1.1.2': {}
 
   '@protobufjs/base64@1.1.2': {}
@@ -1303,6 +1354,12 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
+  '@stardustlc/dsh-updates@0.2.14':
+    dependencies:
+      acorn: 8.15.0
+      proper-lockfile: 4.1.2
+      semver: 7.8.5
+
   '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
@@ -1310,6 +1367,8 @@ snapshots:
   '@types/retry@0.12.0': {}
 
   '@ziyingzhishang/dsh-codex-style@1.15.12': {}
+
+  acorn@8.15.0: {}
 
   agent-base@7.1.4: {}
 
@@ -1348,6 +1407,12 @@ snapshots:
 
   color-name@1.1.4: {}
 
+  cross-spawn@7.1.2:
+    dependencies:
+      path-key: 3.1.1
+      shebang-command: 2.0.0
+      which: 2.0.2
+
   data-uri-to-buffer@4.0.1: {}
 
   debug@4.4.3:
@@ -1375,6 +1440,11 @@ snapshots:
   dsh-device-fleet@1.21.0: {}
 
   dsh-egress-guard@0.1.0: {}
+
+  dsh-mcp@1.19.0:
+    dependencies:
+      '@modelcontextprotocol/client': 2.0.0
+      zod: 4.6.7
 
   dsh-mobile-plugin@0.5.237:
     dependencies:
@@ -1440,11 +1510,17 @@ snapshots:
 
   dsh-tool-user-memory@0.4.0: {}
 
-  dsh-voice-mode@0.7.69:
+  dsh-voice@0.12.2:
     dependencies:
-      '@deepseek-ai/schemastery': 3.20.0
-      sherpa-onnx: 2.0.4
-      sherpa-onnx-node: 2.0.4
+      '@stardustlc/dsh-updates': 0.2.14
+      https-proxy-agent: 9.1.0
+      undici: 8.14.1
+      ws: 8.23.4
+    transitivePeerDependencies:
+      - bufferutil
+      - kerberos
+      - supports-color
+      - utf-8-validate
 
   dsh-workbuddy-connect-community@0.1.37(@smithy/signature-v4@5.8.0)(google-auth-library@10.9.1)(undici@8.14.1)(ws@8.23.4):
     dependencies:
@@ -1467,6 +1543,12 @@ snapshots:
       safe-buffer: 5.2.1
 
   emoji-regex@8.0.0: {}
+
+  eventsource-parser@3.1.2: {}
+
+  eventsource@3.0.7:
+    dependencies:
+      eventsource-parser: 3.1.2
 
   extend@3.0.2: {}
 
@@ -1517,6 +1599,8 @@ snapshots:
 
   google-logging-utils@1.1.3: {}
 
+  graceful-fs@4.2.12: {}
+
   http-proxy-agent@9.1.0:
     dependencies:
       agent-base: 9.0.0
@@ -1547,6 +1631,10 @@ snapshots:
       safer-buffer: 2.1.2
 
   is-fullwidth-code-point@3.0.0: {}
+
+  isexe@2.0.0: {}
+
+  jose@6.3.1: {}
 
   json-bigint@1.0.0:
     dependencies:
@@ -1617,7 +1705,17 @@ snapshots:
 
   path-exists@4.0.0: {}
 
+  path-key@3.1.1: {}
+
+  pkce-challenge@5.0.2: {}
+
   pngjs@5.0.0: {}
+
+  proper-lockfile@4.1.2:
+    dependencies:
+      graceful-fs: 4.2.12
+      retry: 0.12.0
+      signal-exit: 3.0.7
 
   protobufjs@7.6.6:
     dependencies:
@@ -1645,46 +1743,25 @@ snapshots:
 
   require-main-filename@2.0.0: {}
 
+  retry@0.12.0: {}
+
   retry@0.13.1: {}
 
   safe-buffer@5.2.1: {}
 
   safer-buffer@2.1.2: {}
 
+  semver@7.8.5: {}
+
   set-blocking@2.0.0: {}
 
-  sherpa-onnx-darwin-arm64@2.0.4:
-    optional: true
+  shebang-command@2.0.0:
+    dependencies:
+      shebang-regex: 3.0.0
 
-  sherpa-onnx-darwin-x64@2.0.4:
-    optional: true
+  shebang-regex@3.0.0: {}
 
-  sherpa-onnx-linux-arm64@2.0.4:
-    optional: true
-
-  sherpa-onnx-linux-x64@2.0.4:
-    optional: true
-
-  sherpa-onnx-node@2.0.4:
-    optionalDependencies:
-      sherpa-onnx-darwin-arm64: 2.0.4
-      sherpa-onnx-darwin-x64: 2.0.4
-      sherpa-onnx-linux-arm64: 2.0.4
-      sherpa-onnx-linux-x64: 2.0.4
-      sherpa-onnx-win-arm64: 2.0.4
-      sherpa-onnx-win-ia32: 2.0.4
-      sherpa-onnx-win-x64: 2.0.4
-
-  sherpa-onnx-win-arm64@2.0.4:
-    optional: true
-
-  sherpa-onnx-win-ia32@2.0.4:
-    optional: true
-
-  sherpa-onnx-win-x64@2.0.4:
-    optional: true
-
-  sherpa-onnx@2.0.4: {}
+  signal-exit@3.0.7: {}
 
   standardwebhooks@1.4.2: {}
 
@@ -1711,6 +1788,10 @@ snapshots:
   web-streams-polyfill@3.3.3: {}
 
   which-module@2.0.1: {}
+
+  which@2.0.2:
+    dependencies:
+      isexe: 2.0.0
 
   wrap-ansi@6.2.0:
     dependencies:

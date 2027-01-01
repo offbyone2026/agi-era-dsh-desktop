@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     First-time bootstrap of the AGI Era overlay on a NEW machine.
 .DESCRIPTION
@@ -8,7 +8,7 @@
       - Node 24 available (DSH bundles one; or install from nodejs.org).
     Steps:
       1) Apply overlay config files (package.json, pnpm-lock.yaml, cordis.*, etc.)
-      2) corepack pnpm install --frozen-lockfile -> restores all 17 plugins
+      2) corepack pnpm install --frozen-lockfile -> restores all 18 plugins
       3) Re-apply overlay (pnpm install overwrites the 3 patched client.js)
       4) Print remaining manual steps (API keys, SenseVoice model, auto-sync task)
 .EXAMPLE
@@ -53,7 +53,7 @@ if (-not (Test-Path $pnpmShim)) {
 $ps1 = Join-Path $NodeDir "pnpm.ps1"
 if (Test-Path $ps1) { Remove-Item -LiteralPath $ps1 -Force -ErrorAction SilentlyContinue }
 
-Step "Installing 17 plugins via pnpm (frozen lockfile)..."
+Step "Installing 18 plugins via pnpm (frozen lockfile)..."
 Push-Location $ProfileDir
 try {
     & $pnpmShim install --frozen-lockfile --ignore-scripts 2>&1 | Select-Object -Last 12

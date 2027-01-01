@@ -1,0 +1,227 @@
+{
+  "unit": {
+    "name": "mcp_servers",
+    "version": 0
+  },
+  "global": null,
+  "tables": {
+    "servers": {
+      "mcp_0eae4341c77e": {
+        "id": "mcp_0eae4341c77e",
+        "serverName": "godot",
+        "transport": "stdio",
+        "enabled": true,
+        "command": "C:\\Program Files\\nodejs\\node.exe",
+        "args": [
+          "D:\\work\\mcp-servers\\godot-mcp\\build\\index.js"
+        ],
+        "cwd": "",
+        "url": "",
+        "headers": [],
+        "env": [
+          {
+            "name": "GODOT_PATH",
+            "secret": false,
+            "value": "D:\\Godot\\Mono\\Godot_v4.7.2-stable_mono_win64\\Godot_v4.7.2-stable_mono_win64.exe"
+          }
+        ],
+        "toolCallTimeoutMs": 60000,
+        "failOnStartupError": true,
+        "oauth": false,
+        "origin": "plugin",
+        "stale": false
+      },
+      "mcp_bb86b267094e": {
+        "id": "mcp_bb86b267094e",
+        "serverName": "blender",
+        "transport": "stdio",
+        "enabled": true,
+        "command": "E:\\Program Files\\Tencent\\Marvis\\MarvisAgent\\1.60.2600.614\\runtime\\python311\\Scripts\\uv.exe",
+        "args": [
+          "tool",
+          "run",
+          "mcp-for-blender"
+        ],
+        "cwd": "",
+        "url": "",
+        "headers": [],
+        "env": [],
+        "toolCallTimeoutMs": 60000,
+        "failOnStartupError": true,
+        "oauth": false,
+        "origin": "plugin",
+        "stale": false
+      },
+      "mcp_bd167c4f0e89": {
+        "id": "mcp_bd167c4f0e89",
+        "serverName": "gopeak",
+        "transport": "stdio",
+        "enabled": true,
+        "command": "C:\\Users\\zl\\AppData\\Roaming\\npm\\gopeak.cmd",
+        "args": [],
+        "cwd": "",
+        "url": "",
+        "headers": [],
+        "env": [],
+        "toolCallTimeoutMs": 60000,
+        "failOnStartupError": true,
+        "oauth": false,
+        "origin": "plugin",
+        "stale": false
+      },
+      "mcp_1472d7ac6482": {
+        "id": "mcp_1472d7ac6482",
+        "serverName": "playwright",
+        "transport": "stdio",
+        "enabled": true,
+        "command": "npx",
+        "args": [
+          "-y",
+          "@playwright/mcp"
+        ],
+        "cwd": "",
+        "url": "",
+        "headers": [],
+        "env": [],
+        "toolCallTimeoutMs": 60000,
+        "failOnStartupError": true,
+        "oauth": false,
+        "origin": "plugin",
+        "stale": false
+      },
+      "mcp_62969f101ead": {
+        "id": "mcp_62969f101ead",
+        "serverName": "steam",
+        "transport": "stdio",
+        "enabled": true,
+        "command": "steam-mcp",
+        "args": [],
+        "cwd": "",
+        "url": "",
+        "headers": [],
+        "env": [],
+        "toolCallTimeoutMs": 60000,
+        "failOnStartupError": true,
+        "oauth": false,
+        "origin": "plugin",
+        "stale": false
+      },
+      "mcp_1eab172d0084": {
+        "id": "mcp_1eab172d0084",
+        "serverName": "unreal",
+        "transport": "streamable-http",
+        "enabled": true,
+        "command": "",
+        "args": [],
+        "cwd": "",
+        "url": "http://127.0.0.1:8000/mcp",
+        "headers": [],
+        "env": [],
+        "toolCallTimeoutMs": 60000,
+        "failOnStartupError": true,
+        "oauth": false,
+        "origin": "plugin",
+        "stale": false
+      },
+      "mcp_c5ee317a9728": {
+        "id": "mcp_c5ee317a9728",
+        "serverName": "sora",
+        "transport": "stdio",
+        "enabled": true,
+        "command": "node",
+        "args": [
+          "D:/work/mcp-servers/sora-mcp-server/dist/index.js"
+        ],
+        "cwd": "",
+        "url": "",
+        "headers": [],
+        "env": [
+          {
+            "name": "OPENAI_API_KEY",
+            "secret": false,
+            "value": ""
+          },
+          {
+            "name": "DOWNLOAD_DIR",
+            "secret": false,
+            "value": "D:/work/Assets/videos"
+          }
+        ],
+        "toolCallTimeoutMs": 60000,
+        "failOnStartupError": true,
+        "oauth": false,
+        "origin": "plugin",
+        "stale": false
+      },
+      "mcp_5f3d3a1b1241": {
+        "id": "mcp_5f3d3a1b1241",
+        "serverName": "ludo",
+        "transport": "streamable-http",
+        "enabled": true,
+        "command": "",
+        "args": [],
+        "cwd": "",
+        "url": "https://mcp.ludo.ai/mcp",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "ApiKey "
+          }
+        ],
+        "env": [],
+        "toolCallTimeoutMs": 60000,
+        "failOnStartupError": true,
+        "oauth": false,
+        "origin": "plugin",
+        "stale": false
+      },
+      "mcp_cfb758d51dbb": {
+        "id": "mcp_cfb758d51dbb",
+        "serverName": "ffmpeg",
+        "transport": "stdio",
+        "enabled": true,
+        "command": "D:\\work\\ffmpeg-mcp\\.venv\\Scripts\\python.exe",
+        "args": [
+          "-m",
+          "ffmpeg_mcp.main"
+        ],
+        "cwd": "",
+        "url": "",
+        "headers": [],
+        "env": [
+          {
+            "name": "PYTHONPATH",
+            "secret": false,
+            "value": "D:\\work\\ffmpeg-mcp"
+          }
+        ],
+        "toolCallTimeoutMs": 60000,
+        "failOnStartupError": true,
+        "oauth": false,
+        "origin": "plugin",
+        "stale": false
+      },
+      "mcp_e8263d44e8d2": {
+        "id": "mcp_e8263d44e8d2",
+        "serverName": "rea",
+        "transport": "stdio",
+        "enabled": true,
+        "command": "C:\\Program Files\\nodejs\\node.exe",
+        "args": [
+          "C:\\Users\\zl\\AppData\\Roaming\\npm\\node_modules\\rea-agents\\scripts\\rea.mjs",
+          "mcp"
+        ],
+        "cwd": "",
+        "url": "",
+        "headers": [],
+        "env": [],
+        "toolCallTimeoutMs": 60000,
+        "failOnStartupError": true,
+        "oauth": false,
+        "origin": "plugin",
+        "stale": false
+      }
+    },
+    "global_env": {}
+  }
+}

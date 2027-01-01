@@ -2,7 +2,7 @@
   "schema": 1,
   "dshVersion": "0.4.0-rc.2",
   "license": "AGPL-3.0-only",
-  "updated": "2027-01-01 07:49 UTC",
+  "updated": "2027-01-01 08:22 UTC",
   "note": "quota snapshot stripped; each machine refreshes its own via scripts/refresh_quota.py",
   "files": [
     {
@@ -16,8 +16,8 @@
       "src": "overlay/package.json",
       "dst": "package.json",
       "template": false,
-      "sha256": "95c22b538238a0b5f4e50aa6f0b88e96b0cc190ca1588538d4a89a7bb97c7f16",
-      "bytes": 1716
+      "sha256": "fc0708b9b695b78670f6d523b0dfff8edf3c5241f6a826f15609c2e668fbfc50",
+      "bytes": 1761
     },
     {
       "src": "overlay/cordis.yml",
@@ -44,8 +44,8 @@
       "src": "overlay/pnpm-lock.yaml",
       "dst": "pnpm-lock.yaml",
       "template": false,
-      "sha256": "9f6a30b424a60965c7a96ffe43c43e1b86d04fa824e96382778a3a99a3431ff9",
-      "bytes": 64178
+      "sha256": "eca72e3349c6a9987335392156b8fdada7c7eb6890419f2d74eacf083ef5a8dd",
+      "bytes": 66659
     },
     {
       "src": "overlay/clients/dsh-codex-model-effort-selector.client.js",

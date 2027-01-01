@@ -159,6 +159,15 @@ function cmdApply() {
     }
   }
   console.log(`[apply] done, ${changed}/${m.files.length} files changed -> ${prof}`);
+  // Seed MCP server definitions ONLY when absent, so local per-machine MCP
+  // additions/toggles are never overwritten by auto-update.
+  const seedSrc = path.join(REPO, 'overlay/seed/mcp_servers.json');
+  const dshHome = path.dirname(path.dirname(prof));
+  const seedDst = path.join(dshHome, 'storages', 'mcp_servers.json');
+  if (fs.existsSync(seedSrc) && !fs.existsSync(seedDst)) {
+    write(seedDst, read(seedSrc));
+    console.log('[apply] seeded MCP servers:', seedDst);
+  }
   if (changed > 0) console.log('[apply] RESTART DSH desktop app to load new config/patches.');
 }
 
